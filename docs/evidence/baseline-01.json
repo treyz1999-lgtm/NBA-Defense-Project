@@ -1,0 +1,694 @@
+{
+  "schemaVersion": 1,
+  "utc": "2026-12-02T19:36:32.283437+00:00",
+  "baseRevision": "4b982bac3a8e3e227836791dc82eac6fb70d8a8e",
+  "dirty": true,
+  "python": "3.14.6",
+  "dependencies": {
+    "pandas": "3.1.2",
+    "beautifulsoup4": "4.15.0",
+    "lxml": "6.2.1"
+  },
+  "layer": "offline committed CSV reconciliation plus original AST-extracted parser functions; synthetic HTML/text; no HTTP/MySQL/Tableau UI execution",
+  "checks": [
+    {
+      "name": "regularSeason key uniqueness",
+      "passed": true
+    },
+    {
+      "name": "playoffTeamSeason key uniqueness",
+      "passed": true
+    },
+    {
+      "name": "mergedTeamSeason key uniqueness",
+      "passed": true
+    },
+    {
+      "name": "merged keeps regular season row count",
+      "passed": true
+    },
+    {
+      "name": "reconstructed normalized left join matches saved final",
+      "passed": true
+    },
+    {
+      "name": "all playoff keys match regular season",
+      "passed": true,
+      "unmatched": []
+    },
+    {
+      "name": "30 teams 1 champion 2 finalists each observed season",
+      "passed": true,
+      "actual": [
+        {
+          "season": 2006,
+          "teams": 30,
+          "champions": 1,
+          "finalists": 2
+        },
+        {
+          "season": 2007,
+          "teams": 30,
+          "champions": 1,
+          "finalists": 2
+        },
+        {
+          "season": 2008,
+          "teams": 30,
+          "champions": 1,
+          "finalists": 2
+        },
+        {
+          "season": 2009,
+          "teams": 30,
+          "champions": 1,
+          "finalists": 2
+        },
+        {
+          "season": 2010,
+          "teams": 30,
+          "champions": 1,
+          "finalists": 2
+        },
+        {
+          "season": 2011,
+          "teams": 30,
+          "champions": 1,
+          "finalists": 2
+        },
+        {
+          "season": 2012,
+          "teams": 30,
+          "champions": 1,
+          "finalists": 2
+        },
+        {
+          "season": 2013,
+          "teams": 30,
+          "champions": 1,
+          "finalists": 2
+        },
+        {
+          "season": 2014,
+          "teams": 30,
+          "champions": 1,
+          "finalists": 2
+        },
+        {
+          "season": 2015,
+          "teams": 30,
+          "champions": 1,
+          "finalists": 2
+        },
+        {
+          "season": 2016,
+          "teams": 30,
+          "champions": 1,
+          "finalists": 2
+        },
+        {
+          "season": 2017,
+          "teams": 30,
+          "champions": 1,
+          "finalists": 2
+        },
+        {
+          "season": 2018,
+          "teams": 30,
+          "champions": 1,
+          "finalists": 2
+        },
+        {
+          "season": 2019,
+          "teams": 30,
+          "champions": 1,
+          "finalists": 2
+        },
+        {
+          "season": 2020,
+          "teams": 30,
+          "champions": 1,
+          "finalists": 2
+        },
+        {
+          "season": 2021,
+          "teams": 30,
+          "champions": 1,
+          "finalists": 2
+        },
+        {
+          "season": 2022,
+          "teams": 30,
+          "champions": 1,
+          "finalists": 2
+        },
+        {
+          "season": 2023,
+          "teams": 30,
+          "champions": 1,
+          "finalists": 2
+        },
+        {
+          "season": 2024,
+          "teams": 30,
+          "champions": 1,
+          "finalists": 2
+        },
+        {
+          "season": 2025,
+          "teams": 30,
+          "champions": 1,
+          "finalists": 2
+        }
+      ]
+    },
+    {
+      "name": "valid round range",
+      "passed": true
+    },
+    {
+      "name": "series aggregation synthetic known answer",
+      "passed": true,
+      "actual": [
+        {
+          "Team": "Alpha",
+          "Season": 2025,
+          "Playoff_Wins": 12,
+          "Playoff_Losses": 6,
+          "Round_Reached": 4,
+          "Finals_Appearance": 1,
+          "Championship": 1
+        },
+        {
+          "Team": "Beta",
+          "Season": 2025,
+          "Playoff_Wins": 1,
+          "Playoff_Losses": 4,
+          "Round_Reached": 1,
+          "Finals_Appearance": 0,
+          "Championship": 0
+        },
+        {
+          "Team": "Gamma",
+          "Season": 2025,
+          "Playoff_Wins": 2,
+          "Playoff_Losses": 4,
+          "Round_Reached": 3,
+          "Finals_Appearance": 0,
+          "Championship": 0
+        },
+        {
+          "Team": "Delta",
+          "Season": 2025,
+          "Playoff_Wins": 3,
+          "Playoff_Losses": 4,
+          "Round_Reached": 4,
+          "Finals_Appearance": 1,
+          "Championship": 0
+        }
+      ]
+    },
+    {
+      "name": "malformed series silently skipped",
+      "passed": true
+    },
+    {
+      "name": "visible and comment-hidden table extraction",
+      "passed": true
+    },
+    {
+      "name": "multi-header flattening",
+      "passed": true
+    },
+    {
+      "name": "missing required table rejected",
+      "passed": true
+    }
+  ],
+  "summary": {
+    "checks": 13,
+    "passed": 13,
+    "failed": 0
+  },
+  "datasets": {
+    "regularSeason": {
+      "rows": 600,
+      "columns": [
+        "Team",
+        "Franchise",
+        "W",
+        "ORtg",
+        "DRtg",
+        "NRtg",
+        "SRS",
+        "Pace",
+        "Offense Four Factors_eFG%",
+        "Offense Four Factors_ORB%",
+        "Offense Four Factors_TOV%",
+        "Defense Four Factors_DRB%",
+        "Defense Four Factors_TOV%",
+        "Season"
+      ],
+      "seasonEndingYears": [
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "minYear": 2006,
+      "maxYear": 2025,
+      "distinctSeasonFranchise": 600,
+      "duplicateKeyRows": 0,
+      "nullCounts": {
+        "Team": 0,
+        "Franchise": 0,
+        "W": 0,
+        "ORtg": 0,
+        "DRtg": 0,
+        "NRtg": 0,
+        "SRS": 0,
+        "Pace": 0,
+        "Offense Four Factors_eFG%": 0,
+        "Offense Four Factors_ORB%": 0,
+        "Offense Four Factors_TOV%": 0,
+        "Defense Four Factors_DRB%": 0,
+        "Defense Four Factors_TOV%": 0,
+        "Season": 0
+      },
+      "rowsBySeason": {
+        "2006": 30,
+        "2007": 30,
+        "2008": 30,
+        "2009": 30,
+        "2010": 30,
+        "2011": 30,
+        "2012": 30,
+        "2013": 30,
+        "2014": 30,
+        "2015": 30,
+        "2016": 30,
+        "2017": 30,
+        "2018": 30,
+        "2019": 30,
+        "2020": 30,
+        "2021": 30,
+        "2022": 30,
+        "2023": 30,
+        "2024": 30,
+        "2025": 30
+      }
+    },
+    "playoffTeamSeason": {
+      "rows": 320,
+      "columns": [
+        "Team",
+        "Season",
+        "Playoff_Wins",
+        "Playoff_Losses",
+        "Round_Reached",
+        "Finals_Appearance",
+        "Championship",
+        "Franchise"
+      ],
+      "seasonEndingYears": [
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "minYear": 2006,
+      "maxYear": 2025,
+      "distinctSeasonFranchise": 320,
+      "duplicateKeyRows": 0,
+      "nullCounts": {
+        "Team": 0,
+        "Season": 0,
+        "Playoff_Wins": 0,
+        "Playoff_Losses": 0,
+        "Round_Reached": 0,
+        "Finals_Appearance": 0,
+        "Championship": 0,
+        "Franchise": 0
+      },
+      "rowsBySeason": {
+        "2006": 16,
+        "2007": 16,
+        "2008": 16,
+        "2009": 16,
+        "2010": 16,
+        "2011": 16,
+        "2012": 16,
+        "2013": 16,
+        "2014": 16,
+        "2015": 16,
+        "2016": 16,
+        "2017": 16,
+        "2018": 16,
+        "2019": 16,
+        "2020": 16,
+        "2021": 16,
+        "2022": 16,
+        "2023": 16,
+        "2024": 16,
+        "2025": 16
+      }
+    },
+    "mergedTeamSeason": {
+      "rows": 600,
+      "columns": [
+        "Team",
+        "Franchise",
+        "W",
+        "ORtg",
+        "DRtg",
+        "NRtg",
+        "SRS",
+        "Pace",
+        "Offense Four Factors_eFG%",
+        "Offense Four Factors_ORB%",
+        "Offense Four Factors_TOV%",
+        "Defense Four Factors_DRB%",
+        "Defense Four Factors_TOV%",
+        "Season",
+        "Playoff_Wins",
+        "Playoff_Losses",
+        "Round_Reached",
+        "Finals_Appearance",
+        "Championship"
+      ],
+      "seasonEndingYears": [
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "minYear": 2006,
+      "maxYear": 2025,
+      "distinctSeasonFranchise": 600,
+      "duplicateKeyRows": 0,
+      "nullCounts": {
+        "Team": 0,
+        "Franchise": 0,
+        "W": 0,
+        "ORtg": 0,
+        "DRtg": 0,
+        "NRtg": 0,
+        "SRS": 0,
+        "Pace": 0,
+        "Offense Four Factors_eFG%": 0,
+        "Offense Four Factors_ORB%": 0,
+        "Offense Four Factors_TOV%": 0,
+        "Defense Four Factors_DRB%": 0,
+        "Defense Four Factors_TOV%": 0,
+        "Season": 0,
+        "Playoff_Wins": 0,
+        "Playoff_Losses": 0,
+        "Round_Reached": 0,
+        "Finals_Appearance": 0,
+        "Championship": 0
+      },
+      "rowsBySeason": {
+        "2006": 30,
+        "2007": 30,
+        "2008": 30,
+        "2009": 30,
+        "2010": 30,
+        "2011": 30,
+        "2012": 30,
+        "2013": 30,
+        "2014": 30,
+        "2015": 30,
+        "2016": 30,
+        "2017": 30,
+        "2018": 30,
+        "2019": 30,
+        "2020": 30,
+        "2021": 30,
+        "2022": 30,
+        "2023": 30,
+        "2024": 30,
+        "2025": 30
+      }
+    }
+  },
+  "join": {
+    "regularRows": 600,
+    "playoffRows": 320,
+    "matchedRegularKeys": 320,
+    "unmatchedRegularKeys": 280,
+    "unmatchedPlayoffKeys": [],
+    "savedFinalReproduced": true
+  },
+  "analysisExportSha256": {
+    "average_metric_rankings.csv": "48937beb0a0238563c27d34962e5d779759ce47ad5f8e117c62b027dc0373ba0",
+    "champion_top3_top5_frequency.csv": "48937beb0a0238563c27d34962e5d779759ce47ad5f8e117c62b027dc0373ba0",
+    "finals_metric_advantage_summary.csv": "48937beb0a0238563c27d34962e5d779759ce47ad5f8e117c62b027dc0373ba0",
+    "ranked_team.csv": "48937beb0a0238563c27d34962e5d779759ce47ad5f8e117c62b027dc0373ba0",
+    "round_reached_analysis.csv": "48937beb0a0238563c27d34962e5d779759ce47ad5f8e117c62b027dc0373ba0"
+  },
+  "identicalNamedExports": true,
+  "tableauArchive": {
+    "archiveMembers": [
+      "NBA Defense Analysis.twb",
+      "Data/Extracts/federated_00sk06s16910bq18vab9p1.hyper",
+      "Data/Extracts/federated_0btkalf1komxz912jarpe1.hyper",
+      "Data/Extracts/federated_0y5gmw21p9hnnt1en1b7b1.hyper",
+      "Data/Extracts/federated_1a9da3s0k6au2i11tmm1x1.hyper",
+      "Data/Extracts/federated_1dv0vim0la4zqk1gnsnl71.hyper",
+      "Data/Extracts/federated_1wjmqs005s0nwl1g3uhqc1.hyper",
+      "Data/Extracts/federated_1x890u70l61i6m0zkeuwj1.hyper"
+    ],
+    "connections": [
+      {
+        "class": "federated"
+      },
+      {
+        "class": "textscan",
+        "directory": "C:/Users/Torei/AppData/Local/Temp/TableauTemp/747593661/Data/12torxa0hjzozr1gsjcqa0zvhwrq",
+        "filename": "ranked_team.csv",
+        "workgroup-auth-mode": "as-is"
+      },
+      {
+        "authentication": "auth-none",
+        "author-locale": "en_US",
+        "class": "hyper",
+        "dbname": "Data/Extracts/federated_00sk06s16910bq18vab9p1.hyper",
+        "default-settings": "yes",
+        "schema": "Extract",
+        "sslmode": "",
+        "tablename": "Extract",
+        "update-time": "05/15/2026 09:20:16 PM",
+        "username": ""
+      },
+      {
+        "class": "federated"
+      },
+      {
+        "class": "textscan",
+        "directory": "C:/Users/Torei/AppData/Local/Temp/TableauTemp/747593661/Data/1wuqj6t0wxfht00zq6dg91d86uzz",
+        "filename": "round_reached_analysis.csv",
+        "workgroup-auth-mode": "as-is"
+      },
+      {
+        "authentication": "auth-none",
+        "author-locale": "en_US",
+        "class": "hyper",
+        "dbname": "Data/Extracts/federated_0btkalf1komxz912jarpe1.hyper",
+        "default-settings": "yes",
+        "schema": "Extract",
+        "sslmode": "",
+        "tablename": "Extract",
+        "update-time": "05/15/2026 09:41:24 PM",
+        "username": ""
+      },
+      {
+        "class": "federated"
+      },
+      {
+        "class": "textscan",
+        "directory": "C:/Users/Torei/AppData/Local/Temp/TableauTemp/747593661/Data/0s5er2p1fw228l15cpw7h1iag982",
+        "filename": "average_metric_rankings.csv",
+        "workgroup-auth-mode": "as-is"
+      },
+      {
+        "authentication": "auth-none",
+        "author-locale": "en_US",
+        "class": "hyper",
+        "dbname": "Data/Extracts/federated_0y5gmw21p9hnnt1en1b7b1.hyper",
+        "default-settings": "yes",
+        "schema": "Extract",
+        "sslmode": "",
+        "tablename": "Extract",
+        "update-time": "05/15/2026 07:39:35 PM",
+        "username": ""
+      },
+      {
+        "class": "federated"
+      },
+      {
+        "class": "textscan",
+        "directory": "C:/Users/Torei/AppData/Local/Temp/TableauTemp/747593661/Data/1p3o2wt0v9c9m11h1mffu0umrv9v",
+        "filename": "ranked_team.csv",
+        "workgroup-auth-mode": "as-is"
+      },
+      {
+        "authentication": "auth-none",
+        "author-locale": "en_US",
+        "class": "hyper",
+        "dbname": "Data/Extracts/federated_1a9da3s0k6au2i11tmm1x1.hyper",
+        "default-settings": "yes",
+        "schema": "Extract",
+        "sslmode": "",
+        "tablename": "Extract",
+        "update-time": "05/15/2026 09:52:53 PM",
+        "username": ""
+      },
+      {
+        "class": "federated"
+      },
+      {
+        "class": "textscan",
+        "directory": "C:/Users/Torei/AppData/Local/Temp/TableauTemp/747593661/Data/0sx2t5m0kpxdzv1gn0vhu17xr39l",
+        "filename": "champion_top3_top5_frequency.csv",
+        "workgroup-auth-mode": "as-is"
+      },
+      {
+        "authentication": "auth-none",
+        "author-locale": "en_US",
+        "class": "hyper",
+        "dbname": "Data/Extracts/federated_1dv0vim0la4zqk1gnsnl71.hyper",
+        "default-settings": "yes",
+        "schema": "Extract",
+        "sslmode": "",
+        "tablename": "Extract",
+        "update-time": "05/15/2026 07:40:21 PM",
+        "username": ""
+      },
+      {
+        "class": "federated"
+      },
+      {
+        "class": "textscan",
+        "directory": "C:/Users/Torei/AppData/Local/Temp/TableauTemp/747593661/Data/1sfutfj0ts9xu716vfez41l0tbkh",
+        "filename": "finals_metric_advantage_summary.csv",
+        "workgroup-auth-mode": "as-is"
+      },
+      {
+        "authentication": "auth-none",
+        "author-locale": "en_US",
+        "class": "hyper",
+        "dbname": "Data/Extracts/federated_1wjmqs005s0nwl1g3uhqc1.hyper",
+        "default-settings": "yes",
+        "schema": "Extract",
+        "sslmode": "",
+        "tablename": "Extract",
+        "update-time": "05/15/2026 09:10:29 PM",
+        "username": ""
+      },
+      {
+        "class": "federated"
+      },
+      {
+        "class": "textscan",
+        "directory": "C:/Users/Torei/AppData/Local/Temp/TableauTemp/747593661/Data/0a3ib3i0fvigtf16bqktj0wfq6e9",
+        "filename": "ranked_team.csv",
+        "workgroup-auth-mode": "as-is"
+      },
+      {
+        "authentication": "auth-none",
+        "author-locale": "en_US",
+        "class": "hyper",
+        "dbname": "Data/Extracts/federated_1x890u70l61i6m0zkeuwj1.hyper",
+        "default-settings": "yes",
+        "schema": "Extract",
+        "sslmode": "",
+        "tablename": "Extract",
+        "update-time": "05/15/2026 10:04:09 PM",
+        "username": ""
+      }
+    ],
+    "embeddedCsvHashes": {}
+  },
+  "pandasDescriptiveRecomputation": {
+    "DRtg": {
+      "champions": 20,
+      "championsTop5": 12,
+      "averageChampionRank": 5.3
+    },
+    "NRtg": {
+      "champions": 20,
+      "championsTop5": 16,
+      "averageChampionRank": 3.25
+    },
+    "W": {
+      "champions": 20,
+      "championsTop5": 19,
+      "averageChampionRank": 2.65
+    }
+  },
+  "inputSha256": {
+    "average_metric_rankings.csv": "48937beb0a0238563c27d34962e5d779759ce47ad5f8e117c62b027dc0373ba0",
+    "champion_top3_top5_frequency.csv": "48937beb0a0238563c27d34962e5d779759ce47ad5f8e117c62b027dc0373ba0",
+    "finals_metric_advantage_summary.csv": "48937beb0a0238563c27d34962e5d779759ce47ad5f8e117c62b027dc0373ba0",
+    "nba_advanced_stats_2006_2025.csv": "638fd591c32a3d7e63185901d3385505a39eb01e9ef908b0d1ee1b17f8eb06c9",
+    "nba_final_dataset_2006_2025.csv": "8a0d4200aad1a2a557606a4a9479a0b2c57232f1dda88200559b77482d821158",
+    "nba_playoff_results_2006_2025.csv": "1947a2709ffbd7f3181b1fa41993f6b91967cd16440ffbf7f6aed72a9416341a",
+    "ranked_team.csv": "48937beb0a0238563c27d34962e5d779759ce47ad5f8e117c62b027dc0373ba0",
+    "round_reached_analysis.csv": "48937beb0a0238563c27d34962e5d779759ce47ad5f8e117c62b027dc0373ba0"
+  },
+  "limitations": [
+    "Observed season-ending years are 2006-2025; 2000-2005 are absent from these files.",
+    "Playoff file grain is team-season, not series. Unmatched regular teams are not automatically evidence of parser failure.",
+    "Five named analysis exports are identical; workbook connections/extract contents need reconciliation before adopting their conclusions.",
+    "Ranks recomputed in Pandas on saved final CSV, not execution of original MySQL SQL. Associations are not prediction or causation.",
+    "Synthetic parser samples do not prove completeness across all original web pages. No fresh scraping performed."
+  ]
+}

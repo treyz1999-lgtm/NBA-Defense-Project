@@ -1,0 +1,12 @@
+Metric,Top_3_Count,Top_5_Count,Total_Champions,Top_3_Pct,Top_5_Pct
+W,15,19,20,75,95
+Offense Four Factors eFG%,14,18,20,70,90
+SRS,12,17,20,60,85
+NRtg,11,16,20,55,80
+DRtg,9,12,20,45,60
+ORtg,8,12,20,40,60
+Defense Four Factors DRB%,4,6,20,20,30
+Defense Four Factors TOV%,4,5,20,20,25
+Pace,2,6,20,10,30
+Offense Four Factors TOV%,2,4,20,10,20
+Offense Four Factors ORB%,1,2,20,5,10

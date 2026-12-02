@@ -1,0 +1,184 @@
+{
+  "layer": "read-only packaged Hyper snapshots vs independent Pandas RANK semantics; not MySQL or Tableau UI execution",
+  "checks": [
+    {
+      "name": "600 seasonal ranks: W",
+      "passed": true,
+      "rows": 600
+    },
+    {
+      "name": "600 seasonal ranks: ORtg",
+      "passed": true,
+      "rows": 600
+    },
+    {
+      "name": "600 seasonal ranks: DRtg",
+      "passed": true,
+      "rows": 600
+    },
+    {
+      "name": "600 seasonal ranks: NRtg",
+      "passed": true,
+      "rows": 600
+    },
+    {
+      "name": "600 seasonal ranks: SRS",
+      "passed": true,
+      "rows": 600
+    },
+    {
+      "name": "600 seasonal ranks: Pace",
+      "passed": true,
+      "rows": 600
+    },
+    {
+      "name": "600 seasonal ranks: Offense Four Factors_eFG%",
+      "passed": true,
+      "rows": 600
+    },
+    {
+      "name": "600 seasonal ranks: Offense Four Factors_ORB%",
+      "passed": true,
+      "rows": 600
+    },
+    {
+      "name": "600 seasonal ranks: Offense Four Factors_TOV%",
+      "passed": true,
+      "rows": 600
+    },
+    {
+      "name": "600 seasonal ranks: Defense Four Factors_DRB%",
+      "passed": true,
+      "rows": 600
+    },
+    {
+      "name": "600 seasonal ranks: Defense Four Factors_TOV%",
+      "passed": true,
+      "rows": 600
+    },
+    {
+      "name": "champion mean rank W",
+      "passed": true
+    },
+    {
+      "name": "champion top3/top5 W",
+      "passed": true
+    },
+    {
+      "name": "champion mean rank ORtg",
+      "passed": true
+    },
+    {
+      "name": "champion top3/top5 ORtg",
+      "passed": true
+    },
+    {
+      "name": "champion mean rank DRtg",
+      "passed": true
+    },
+    {
+      "name": "champion top3/top5 DRtg",
+      "passed": true
+    },
+    {
+      "name": "champion mean rank NRtg",
+      "passed": true
+    },
+    {
+      "name": "champion top3/top5 NRtg",
+      "passed": true
+    },
+    {
+      "name": "champion mean rank SRS",
+      "passed": true
+    },
+    {
+      "name": "champion top3/top5 SRS",
+      "passed": true
+    },
+    {
+      "name": "champion mean rank Pace",
+      "passed": true
+    },
+    {
+      "name": "champion top3/top5 Pace",
+      "passed": true
+    },
+    {
+      "name": "champion mean rank Offense Four Factors_eFG%",
+      "passed": true
+    },
+    {
+      "name": "champion top3/top5 Offense Four Factors_eFG%",
+      "passed": true
+    },
+    {
+      "name": "champion mean rank Offense Four Factors_ORB%",
+      "passed": true
+    },
+    {
+      "name": "champion top3/top5 Offense Four Factors_ORB%",
+      "passed": true
+    },
+    {
+      "name": "champion mean rank Offense Four Factors_TOV%",
+      "passed": true
+    },
+    {
+      "name": "champion top3/top5 Offense Four Factors_TOV%",
+      "passed": true
+    },
+    {
+      "name": "champion mean rank Defense Four Factors_DRB%",
+      "passed": true
+    },
+    {
+      "name": "champion top3/top5 Defense Four Factors_DRB%",
+      "passed": true
+    },
+    {
+      "name": "champion mean rank Defense Four Factors_TOV%",
+      "passed": true
+    },
+    {
+      "name": "champion top3/top5 Defense Four Factors_TOV%",
+      "passed": true
+    },
+    {
+      "name": "ranked extract shared values match with numeric tolerance",
+      "passed": true,
+      "absoluteTolerance": 1e-09,
+      "maxAbsoluteDifferences": {
+        "W": 7.105427357601002e-15,
+        "ORtg": 1.4210854715202004e-14,
+        "DRtg": 1.4210854715202004e-14,
+        "NRtg": 1.7763568394002505e-15,
+        "SRS": 8.881784197001252e-16,
+        "Pace": 1.4210854715202004e-14,
+        "Offense Four Factors_eFG%": 1.1102230246251565e-16,
+        "Offense Four Factors_ORB%": 3.552713678800501e-15,
+        "Offense Four Factors_TOV%": 1.7763568394002505e-15,
+        "Defense Four Factors_DRB%": 1.4210854715202004e-14,
+        "Defense Four Factors_TOV%": 1.7763568394002505e-15,
+        "Round_Reached": 0.0,
+        "Championship": 0.0
+      }
+    },
+    {
+      "name": "packaged raw 600-row snapshot reconciles final CSV",
+      "passed": true,
+      "relativeTolerance": 1e-09,
+      "absoluteTolerance": 1e-09
+    }
+  ],
+  "summary": {
+    "checks": 35,
+    "passed": 35,
+    "failed": 0
+  },
+  "limitations": [
+    "Original five named CSV exports remain identical and were not overwritten.",
+    "This verifies ranked-team and champion mean/top3/top5 snapshots; finals-advantage/round-mean extracts not fully independently reconciled.",
+    "No causal/predictive or dashboard-interaction claim."
+  ]
+}

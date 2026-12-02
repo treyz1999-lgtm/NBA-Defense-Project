@@ -1,0 +1,166 @@
+{
+  "layer": "read-only existing packaged Hyper extracts; not Tableau UI or MySQL execution",
+  "tables": [
+    {
+      "workbook": "NBA Defense Analysis.twbx",
+      "member": "Data/Extracts/federated_00sk06s16910bq18vab9p1.hyper",
+      "table": "\"Extract\".\"Extract\"",
+      "rows": 5,
+      "columns": [
+        "Round_Reached",
+        "Round_Label",
+        "Team_Count",
+        "Avg_W",
+        "Avg_ORtg",
+        "Avg_DRtg",
+        "Avg_NRtg",
+        "Avg_SRS",
+        "Avg_Pace",
+        "Avg_Off_eFG",
+        "Avg_Off_ORB",
+        "Avg_Off_TOV",
+        "Avg_Def_DRB",
+        "Avg_Def_TOV"
+      ],
+      "export": "docs\\evidence\\tableau-extracts\\federated_00sk06s16910bq18vab9p1.csv",
+      "csvSha256": "ef02fd36994f7bd1e3bb775c2644826d8f2cb73feaab4e24bca51cb44bbd2483"
+    },
+    {
+      "workbook": "NBA Defense Analysis.twbx",
+      "member": "Data/Extracts/federated_0btkalf1komxz912jarpe1.hyper",
+      "table": "\"Extract\".\"Extract\"",
+      "rows": 5,
+      "columns": [
+        "Round_Reached",
+        "Round_Label",
+        "Team_Count",
+        "Avg_W",
+        "Avg_ORtg",
+        "Avg_DRtg",
+        "Avg_NRtg",
+        "Avg_SRS",
+        "Avg_Pace",
+        "Avg_Off_eFG",
+        "Avg_Off_ORB",
+        "Avg_Off_TOV",
+        "Avg_Def_DRB",
+        "Avg_Def_TOV"
+      ],
+      "export": "docs\\evidence\\tableau-extracts\\federated_0btkalf1komxz912jarpe1.csv",
+      "csvSha256": "ef02fd36994f7bd1e3bb775c2644826d8f2cb73feaab4e24bca51cb44bbd2483"
+    },
+    {
+      "workbook": "NBA Defense Analysis.twbx",
+      "member": "Data/Extracts/federated_0y5gmw21p9hnnt1en1b7b1.hyper",
+      "table": "\"Extract\".\"Extract\"",
+      "rows": 11,
+      "columns": [
+        "Metric",
+        "Average_Rank"
+      ],
+      "export": "docs\\evidence\\tableau-extracts\\federated_0y5gmw21p9hnnt1en1b7b1.csv",
+      "csvSha256": "e9090c9d771776160831757c620929aa180052e3a8c3dd4e62cb2c94dec8bc33"
+    },
+    {
+      "workbook": "NBA Defense Analysis.twbx",
+      "member": "Data/Extracts/federated_1a9da3s0k6au2i11tmm1x1.hyper",
+      "table": "\"Extract\".\"Extract\"",
+      "rows": 600,
+      "columns": [
+        "Team",
+        "Franchise",
+        "W",
+        "ORtg",
+        "DRtg",
+        "NRtg",
+        "SRS",
+        "Pace",
+        "Offense Four Factors_eFG%",
+        "Offense Four Factors_ORB%",
+        "Offense Four Factors_TOV%",
+        "Defense Four Factors_DRB%",
+        "Defense Four Factors_TOV%",
+        "Season",
+        "Playoff_Wins",
+        "Playoff_Losses",
+        "Round_Reached",
+        "Finals_Appearance",
+        "Championship"
+      ],
+      "export": "docs\\evidence\\tableau-extracts\\federated_1a9da3s0k6au2i11tmm1x1.csv",
+      "csvSha256": "3bffb18b0fc37139d6468e412110dad303f0e82390090953d5bc9aba77a34980"
+    },
+    {
+      "workbook": "NBA Defense Analysis.twbx",
+      "member": "Data/Extracts/federated_1dv0vim0la4zqk1gnsnl71.hyper",
+      "table": "\"Extract\".\"Extract\"",
+      "rows": 11,
+      "columns": [
+        "Metric",
+        "Top_3_Count",
+        "Top_5_Count",
+        "Total_Champions",
+        "Top_3_Pct",
+        "Top_5_Pct"
+      ],
+      "export": "docs\\evidence\\tableau-extracts\\federated_1dv0vim0la4zqk1gnsnl71.csv",
+      "csvSha256": "eed239dd90c00f36bfa5c42f37f0f7f2cb01154ca98395a7be60ba76ce47518e"
+    },
+    {
+      "workbook": "NBA Defense Analysis.twbx",
+      "member": "Data/Extracts/federated_1wjmqs005s0nwl1g3uhqc1.hyper",
+      "table": "\"Extract\".\"Extract\"",
+      "rows": 11,
+      "columns": [
+        "Metric",
+        "Champion_Advantage_Count",
+        "Finals_Matchups",
+        "Champion_Advantage_Pct"
+      ],
+      "export": "docs\\evidence\\tableau-extracts\\federated_1wjmqs005s0nwl1g3uhqc1.csv",
+      "csvSha256": "869c7e49b1fdf9b03714fa535ea755efd9b9107ad1032f01927ad2b5a8684d09"
+    },
+    {
+      "workbook": "NBA Defense Analysis.twbx",
+      "member": "Data/Extracts/federated_1x890u70l61i6m0zkeuwj1.hyper",
+      "table": "\"Extract\".\"Extract\"",
+      "rows": 600,
+      "columns": [
+        "Season",
+        "Franchise",
+        "Championship",
+        "W",
+        "W_rank",
+        "ORtg",
+        "ORtg_rank",
+        "DRtg",
+        "DRtg_rank",
+        "NRtg",
+        "NRtg_rank",
+        "SRS",
+        "SRS_rank",
+        "Pace",
+        "Pace_rank",
+        "Offense Four Factors_eFG%",
+        "Offense_Four_Factors_eFG_rank",
+        "Offense Four Factors_ORB%",
+        "Offense_Four_Factors_ORB_rank",
+        "Offense Four Factors_TOV%",
+        "Offense_Four_Factors_TOV_rank",
+        "Defense Four Factors_DRB%",
+        "Defense_Four_Factors_DRB_rank",
+        "Defense Four Factors_TOV%",
+        "Defense_Four_Factors_TOV_rank",
+        "Round_Reached",
+        "Round_Label"
+      ],
+      "export": "docs\\evidence\\tableau-extracts\\federated_1x890u70l61i6m0zkeuwj1.csv",
+      "csvSha256": "3b54298fab25b3f072936160f82e5d3626a6ae6fa1147b9f329df565735f79b3"
+    }
+  ],
+  "limitations": [
+    "CSV exports are audit snapshots of packaged extracts, not repaired original query exports.",
+    "Workbook may contain historical snapshots distinct from current repo CSVs.",
+    "Semantic reconciliation requires matching each datasource/worksheet and intended query."
+  ]
+}
